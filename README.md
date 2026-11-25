@@ -74,6 +74,11 @@ into every Carino site that handles secrets. Vendored rather than loaded from a
 shared origin on purpose: no single compromise should reach across the fleet, and
 each page stays provably self-contained.
 
+## Dependencies per platform
+
+Use: any current browser on Linux, macOS or Windows, nothing to install. To run a copy locally,
+serve this folder with `python3 -m http.server` and open http://localhost:8000/.
+
 ## Licensing
 
 **Mine — GNU Affero General Public License v3.0 or later.** Everything in this
