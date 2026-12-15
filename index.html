@@ -39,6 +39,7 @@
        (shared across *.carino.systems) > localStorage > Gold & Black. -->
   <meta name="theme-color" content="#050505" id="carinoThemeColor">
   <script>
+  // @license magnet:?xt=urn:btih:0b31508aeb0634b347b8270c7bee4d411b5d4109&dn=agpl-3.0.txt AGPL-3.0-or-later
   (function () {
     var d = document.documentElement, t = null;
     function pick(v) { return v === 'gold' ? 'gold' : (v === 'color' || v === 'colour') ? 'color' : null; }
@@ -51,6 +52,7 @@
     var meta = document.getElementById('carinoThemeColor');
     if (meta) meta.content = t === 'gold' ? '#050505' : (dark ? '#0e1420' : '#eef3fc');
   })();
+  // @license-end
   </script>
   <link rel="stylesheet" href="fonts/carino-fonts.css">
   <link rel="stylesheet" href="carino-ui.css">
@@ -227,6 +229,7 @@
 <!-- What this page must say: the navbar shows it in its About window. -->
 <div data-carino-about hidden>
   <p><span><span data-i18n>Runs in your browser. Nothing you add here is uploaded.</span> <span class="pl-also" data-i18n>This page is not allowed to connect anywhere.</span></span></p>
+  <p><a href="jslicense.html" rel="jslicense" data-i18n>JavaScript licence information</a></p>
 </div>
 
 
@@ -239,21 +242,21 @@
     <!-- One tab per job. A new job is one more button here, one more .view
          below and one more entry in ROUTES. -->
     <div class="tabbar" role="tablist">
-      <button class="tabbtn active" id="tabMake" onclick="goTab('password')" data-i18n>Generate a password</button>
-      <button class="tabbtn"        id="tabSend" onclick="goTab('send')" data-i18n>Send a password</button>
-      <button class="tabbtn"        id="tabOpen" onclick="goTab('open')" data-i18n>Discover a password</button>
+      <button class="tabbtn active" id="tabMake" data-action="goTab" data-tab="password" data-i18n>Generate a password</button>
+      <button class="tabbtn"        id="tabSend" data-action="goTab" data-tab="send" data-i18n>Send a password</button>
+      <button class="tabbtn"        id="tabOpen" data-action="goTab" data-tab="open" data-i18n>Discover a password</button>
     </div>
 
     <!-- ─── MAKE ONE ─────────────────────────────────────────── -->
     <div class="view" id="viewMake">
 
-      <div class="password-box" id="passwordOutput" title="Click to copy" onclick="copyPassword()">…</div>
+      <div class="password-box" id="passwordOutput" title="Click to copy" data-action="copyPassword">…</div>
       <p class="box-hint" data-i18n>Click to copy — it copies even while hidden.</p>
 
       <div class="controls">
-        <button class="btn" onclick="newPassword()" data-i18n>Make another</button>
-        <button class="btn btn-primary" onclick="sendThis()" data-i18n>Send this safely →</button>
-        <button class="btn" id="pwToggle" onclick="togglePw()">Show</button>
+        <button class="btn" data-action="newPassword" data-i18n>Make another</button>
+        <button class="btn btn-primary" data-action="sendThis" data-i18n>Send this safely →</button>
+        <button class="btn" id="pwToggle" data-action="togglePw">Show</button>
       </div>
 
       <div>
@@ -262,7 +265,7 @@
       </div>
 
       <label class="check-label active" id="simpleLabel">
-        <input type="checkbox" id="lettersOnly" checked onchange="syncCheck(this); newPassword()">
+        <input type="checkbox" id="lettersOnly" checked data-change="checkNew">
         <span class="chk"></span><span data-i18n>Letters and numbers only</span>
       </label>
       <p class="box-hint" style="margin-top:-14px; text-align:left" data-i18n>
@@ -273,12 +276,12 @@
         <summary data-i18n>More control: exact length and characters</summary>
         <div class="more-body">
           <label class="len-range"><span data-i18n>Length</span>
-            <input type="range" id="lenRange" min="8" max="128" value="8" oninput="setLength(+this.value)"><b id="lenVal">8</b></label>
+            <input type="range" id="lenRange" min="8" max="128" value="8" data-input="setLength"><b id="lenVal">8</b></label>
           <div class="more-row">
-            <label class="check-label active"><input type="checkbox" id="useUpper" checked onchange="syncCheck(this); newPassword()"><span class="chk"></span><span>A–Z</span></label>
-            <label class="check-label active"><input type="checkbox" id="useLower" checked onchange="syncCheck(this); newPassword()"><span class="chk"></span><span>a–z</span></label>
-            <label class="check-label active"><input type="checkbox" id="useDigits" checked onchange="syncCheck(this); newPassword()"><span class="chk"></span><span>0–9</span></label>
-            <label class="check-label active"><input type="checkbox" id="noLookalike" checked onchange="syncCheck(this); newPassword()"><span class="chk"></span><span data-i18n>Leave out look-alikes (0 O 1 l I)</span></label>
+            <label class="check-label active"><input type="checkbox" id="useUpper" checked data-change="checkNew"><span class="chk"></span><span>A–Z</span></label>
+            <label class="check-label active"><input type="checkbox" id="useLower" checked data-change="checkNew"><span class="chk"></span><span>a–z</span></label>
+            <label class="check-label active"><input type="checkbox" id="useDigits" checked data-change="checkNew"><span class="chk"></span><span>0–9</span></label>
+            <label class="check-label active"><input type="checkbox" id="noLookalike" checked data-change="checkNew"><span class="chk"></span><span data-i18n>Leave out look-alikes (0 O 1 l I)</span></label>
           </div>
           <p class="entropy" id="entropy"></p>
         </div>
@@ -292,14 +295,14 @@
       <!-- A real password input, so what is typed is masked by the browser
            itself; the toggle flips the input type, never a CSS illusion. -->
       <div style="display:flex; gap:10px">
-        <input class="input" type="password" id="secretInput" oninput="scheduleSplit()" style="flex:1"
+        <input class="input" type="password" id="secretInput" data-input="scheduleSplit" style="flex:1"
                spellcheck="false" autocomplete="new-password" autocapitalize="off" autocorrect="off"
                placeholder="Type or paste the password you need to send">
-        <button class="btn" id="sendToggle" onclick="toggleSend()">Show</button>
+        <button class="btn" id="sendToggle" data-action="toggleSend">Show</button>
       </div>
 
       <div style="margin-top:-8px">
-        <button class="btn small" onclick="goTab('open')" data-i18n>Receiving one instead? →</button>
+        <button class="btn small" data-action="goTab" data-tab="open" data-i18n>Receiving one instead? →</button>
       </div>
 
       <div id="sendError" class="alert err hidden"></div>
@@ -314,13 +317,13 @@
         <summary data-i18n>More control: more parts, fewer needed</summary>
         <div class="more-body">
           <div class="more-row">
-            <label class="field"><span data-i18n>Parts</span> <select class="select" id="partsTotal" onchange="syncNeeded(); scheduleSplit(0)"></select></label>
-            <label class="field"><span data-i18n>Needed to open</span> <select class="select" id="partsNeeded" onchange="scheduleSplit(0)"></select></label>
+            <label class="field"><span data-i18n>Parts</span> <select class="select" id="partsTotal" data-change="partsTotal"></select></label>
+            <label class="field"><span data-i18n>Needed to open</span> <select class="select" id="partsNeeded" data-change="splitNow"></select></label>
           </div>
           <label class="check-label" id="wrapLabel">
-            <input type="checkbox" id="wrapParts" onchange="syncCheck(this); scheduleSplit(0)"><span class="chk"></span><span data-i18n>Add a line of instructions to each part</span>
+            <input type="checkbox" id="wrapParts" data-change="checkSplit"><span class="chk"></span><span data-i18n>Add a line of instructions to each part</span>
           </label>
-          <div class="more-row"><button class="btn small" id="copyAllBtn" onclick="copyAll()" data-i18n>Copy all parts</button></div>
+          <div class="more-row"><button class="btn small" id="copyAllBtn" data-action="copyAll" data-i18n>Copy all parts</button></div>
           <p class="advanced" id="splitSpec"></p>
         </div>
       </details>
@@ -338,15 +341,15 @@
       <div id="openError" class="alert err hidden"></div>
 
       <div id="openResult" class="hidden">
-        <div class="recovered" id="openedText" title="Click to copy" onclick="copyOpened()"></div>
+        <div class="recovered" id="openedText" title="Click to copy" data-action="copyOpened"></div>
         <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin-top:10px">
           <span class="box-hint" style="margin:0" data-i18n>Click to copy — it copies even while hidden.</span>
-          <button class="btn small" id="openToggle" onclick="toggleOpened()">Show</button>
+          <button class="btn small" id="openToggle" data-action="toggleOpened">Show</button>
         </div>
       </div>
 
       <div id="openReset" class="hidden">
-        <button class="btn small" onclick="resetOpen()" data-i18n>Start over</button>
+        <button class="btn small" data-action="resetOpen" data-i18n>Start over</button>
       </div>
 
     </div>
@@ -359,6 +362,7 @@
 
 <script src="carino-secrets.js"></script>
 <script>
+  // @license magnet:?xt=urn:btih:0b31508aeb0634b347b8270c7bee4d411b5d4109&dn=agpl-3.0.txt AGPL-3.0-or-later
   const CS  = window.CarinoSecrets;
   const $   = id => document.getElementById(id);
   const box = $('passwordOutput');
@@ -734,10 +738,37 @@
     location.hash = name;
   }
 
+  /* ─── The page's controls ───────────────────────────────────────────
+     No onclick= in the markup (GNU LibreJS can't label those): each control
+     names its action in data-action / data-change / data-input, and one
+     listener per event looks it up here. A click never fires a change action. */
+  const ACTIONS = {
+    goTab: el => goTab(el.dataset.tab),
+    copyPassword, newPassword, sendThis, togglePw, toggleSend,
+    copyAll, copyOpened, toggleOpened, resetOpen,
+  };
+  const CHANGES = {
+    checkNew:   el => { syncCheck(el); newPassword(); },
+    checkSplit: el => { syncCheck(el); scheduleSplit(0); },
+    partsTotal: () => { syncNeeded(); scheduleSplit(0); },
+    splitNow:   () => scheduleSplit(0),
+  };
+  const INPUTS = {
+    setLength:     el => setLength(+el.value),
+    scheduleSplit: () => scheduleSplit(),
+  };
+  for (const [type, attr, table] of [['click', 'action', ACTIONS], ['change', 'change', CHANGES], ['input', 'input', INPUTS]]) {
+    document.addEventListener(type, e => {
+      const el = e.target.closest('[data-' + attr + ']');
+      if (el && table[el.dataset[attr]]) table[el.dataset[attr]](el, e);
+    });
+  }
+
   window.addEventListener('hashchange', applyRoute);
   applyRoute();
   setLength(LENGTHS[0].len);
   renderSlots();
+  // @license-end
 </script>
 <script src="carino-navbar.js" data-app="Password" data-repo="Password" data-license="AGPL-3.0" defer></script>
 <script src="carino-theme.js" data-mark="logo.svg" data-mark-color="logo-color.svg" defer></script>

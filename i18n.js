@@ -7,6 +7,7 @@
 
 const I18N = {
     es: {
+        'JavaScript licence information': 'Información de licencias de JavaScript',
         // Translation sweep: strings that stayed in English
         "More": "Más",
         "Part {n} of {m} — you need all {m} parts, sent separately.": "Parte {n} de {m}: necesitas las {m} partes, enviadas por separado.",
@@ -87,6 +88,7 @@ const I18N = {
         'Part {n}': 'Parte {n}',
     },
     'pt-BR': {
+        'JavaScript licence information': 'Informações de licença do JavaScript',
         // Translation sweep: strings that stayed in English
         "More": "Mais",
         "Part {n} of {m} — you need all {m} parts, sent separately.": "Parte {n} de {m} — você precisa de todas as {m} partes, enviadas separadamente.",
@@ -162,6 +164,7 @@ const I18N = {
         'Part {n}': 'Parte {n}',
     },
     ja: {
+        'JavaScript licence information': 'JavaScriptのライセンス情報',
         // Translation sweep: strings that stayed in English
         "More": "その他",
         "Part {n} of {m} — you need all {m} parts, sent separately.": "パート {n}/{m}：別々に送られた {m} 個すべてのパートが必要です。",
@@ -237,6 +240,7 @@ const I18N = {
         'Part {n}': 'パート {n}',
     },
     ru: {
+        'JavaScript licence information': 'Сведения о лицензиях JavaScript',
         // Translation sweep: strings that stayed in English
         "More": "Ещё",
         "Part {n} of {m} — you need all {m} parts, sent separately.": "Часть {n} из {m} — нужны все части ({m}), отправленные по отдельности.",
