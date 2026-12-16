@@ -7,7 +7,7 @@
 
 const I18N = {
     es: {
-        'JavaScript licence information': 'Información de licencias de JavaScript',
+        'JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.': 'JavaScript: cada script que ejecuta esta página es software libre, listado con su licencia y su código fuente para GNU LibreJS.',
         // Translation sweep: strings that stayed in English
         "More": "Más",
         "Part {n} of {m} — you need all {m} parts, sent separately.": "Parte {n} de {m}: necesitas las {m} partes, enviadas por separado.",
@@ -88,7 +88,7 @@ const I18N = {
         'Part {n}': 'Parte {n}',
     },
     'pt-BR': {
-        'JavaScript licence information': 'Informações de licença do JavaScript',
+        'JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.': 'JavaScript: cada script que esta página executa é software livre, listado com sua licença e seu código-fonte para o GNU LibreJS.',
         // Translation sweep: strings that stayed in English
         "More": "Mais",
         "Part {n} of {m} — you need all {m} parts, sent separately.": "Parte {n} de {m} — você precisa de todas as {m} partes, enviadas separadamente.",
@@ -164,7 +164,7 @@ const I18N = {
         'Part {n}': 'Parte {n}',
     },
     ja: {
-        'JavaScript licence information': 'JavaScriptのライセンス情報',
+        'JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.': 'JavaScript：このページが実行するスクリプトはすべて自由ソフトウェアです。GNU LibreJS 向けに、それぞれのライセンスとソースを掲載しています。',
         // Translation sweep: strings that stayed in English
         "More": "その他",
         "Part {n} of {m} — you need all {m} parts, sent separately.": "パート {n}/{m}：別々に送られた {m} 個すべてのパートが必要です。",
@@ -240,7 +240,7 @@ const I18N = {
         'Part {n}': 'パート {n}',
     },
     ru: {
-        'JavaScript licence information': 'Сведения о лицензиях JavaScript',
+        'JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.': 'JavaScript: все скрипты этой страницы — свободные программы; их лицензии и исходный код перечислены для GNU LibreJS.',
         // Translation sweep: strings that stayed in English
         "More": "Ещё",
         "Part {n} of {m} — you need all {m} parts, sent separately.": "Часть {n} из {m} — нужны все части ({m}), отправленные по отдельности.",
